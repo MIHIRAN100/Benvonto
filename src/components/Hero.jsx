@@ -112,7 +112,7 @@ const Hero = ({ onSearch }) => {
                     <h1>Journey Through the <br/> Soul of the Island</h1>
                     <p>From misty emerald tea plantations to pristine azure shores, we curate authentic experiences that reveal the hidden magic of Sri Lanka.</p>
                     
-                    <div className="hero-search-container" onClick={(e) => e.stopPropagation()}>
+                    <div className="hero-search-container">
                         <div className="hero-search-bar">
                             <i className="bi bi-search"></i>
                             <input 

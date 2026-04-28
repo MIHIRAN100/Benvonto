@@ -267,6 +267,9 @@ h1, h2, h3, .logo-text {
     transition: var(--transition);
     text-decoration: none;
     border: 1px solid transparent;
+    position: relative;
+    z-index: 50;
+    pointer-events: auto !important;
 }
 
 .btn-ghost {
@@ -357,6 +360,7 @@ h1, h2, h3, .logo-text {
     height: 100%;
     z-index: 1;
     overflow: hidden;
+    pointer-events: none; /* Never block interactions */
 }
 
 .hero-slide {
@@ -385,6 +389,7 @@ h1, h2, h3, .logo-text {
     height: 100%;
     background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
     z-index: 2;
+    pointer-events: none; /* Never block interactions */
 }
 
 .hero-content {
@@ -1007,6 +1012,23 @@ h1, h2, h3, .logo-text {
     }
 }
 
+/* Secondary Hero for Subpages */
+.secondary-hero {
+    position: relative;
+    height: 50vh;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.secondary-hero .hero-content {
+    text-align: center;
+    z-index: 10;
+}
+
 /* Packages Section */
 .packages-section {
     padding: 100px 5%;
@@ -1044,6 +1066,9 @@ h1, h2, h3, .logo-text {
     border: 1px solid rgba(0,0,0,0.05);
     display: flex;
     flex-direction: column;
+    position: relative; /* Crucial for z-index */
+    z-index: 20;
+    pointer-events: auto !important;
 }
 
 .package-card:hover {
@@ -1204,12 +1229,19 @@ h1, h2, h3, .logo-text {
     background: var(--pitch-black) !important;
     color: var(--white) !important;
     border: none;
-    padding: 10px 20px;
+    padding: 14px 28px;
     border-radius: 500px;
     font-weight: 700;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     cursor: pointer;
     transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+    z-index: 30;
+    pointer-events: auto !important;
 }
 
 .btn-black:hover {
@@ -1232,6 +1264,9 @@ h1, h2, h3, .logo-text {
     gap: 10px;
     margin-bottom: 25px;
     transition: all 0.3s ease;
+    position: relative;
+    z-index: 30;
+    pointer-events: auto !important;
 }
 
 .btn-itinerary-toggle i {
@@ -1532,6 +1567,9 @@ h1, h2, h3, .logo-text {
     font-family: inherit;
     font-size: 1rem;
     transition: var(--transition);
+    position: relative;
+    z-index: 50;
+    pointer-events: auto !important;
 }
 
 .form-control:focus {
@@ -3066,29 +3104,53 @@ h1, h2, h3, .logo-text {
         padding: 0 !important;
     }
 
+    .hero-content {
+        z-index: 1000 !important;
+        pointer-events: auto !important;
+    }
+
+    .hero-search-container {
+        z-index: 2000 !important;
+        pointer-events: auto !important;
+        position: relative;
+    }
+
+    .search-suggestions {
+        z-index: 5000 !important;
+    }
+
     /* Hero Search Optimization */
-    .hero-search {
+    .hero-search-bar {
         flex-direction: row !important;
         border-radius: 500px !important;
         padding: 6px 10px 6px 20px !important;
         width: 100% !important;
-        max-width: 90% !important;
-        background: rgba(255, 255, 255, 0.1) !important;
-        backdrop-filter: blur(10px) !important;
+        max-width: 95% !important;
+        background: rgba(0, 0, 0, 0.5) !important;
+        backdrop-filter: blur(25px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        position: relative;
+        z-index: 2000 !important; /* Ensure it's on top of everything */
     }
     
-    .hero-search-input {
+    .hero-search-bar input {
         flex: 1 !important;
         text-align: left !important;
-        padding: 8px 0 !important;
+        padding: 10px 0 !important;
         font-size: 0.95rem !important;
         background: transparent !important;
+        color: white !important;
+        pointer-events: auto !important; /* Force clickability */
     }
     
     .hero-search-btn {
-        width: 40px !important;
-        height: 40px !important;
+        width: 44px !important;
+        height: 44px !important;
         border-radius: 50% !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
 
     /* Tour Packages Adjustments */

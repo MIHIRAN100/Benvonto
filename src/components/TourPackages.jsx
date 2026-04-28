@@ -69,7 +69,16 @@ const TourCard = ({ pkg, isExactMatch, isRecommendation }) => {
                 <h3>{pkg.name}</h3>
                 <p style={{marginBottom: '20px'}}>{pkg.description}</p>
                 
-                <div className="transport-selector-box" style={{marginBottom: '25px', padding: '15px', background: 'rgba(29, 185, 84, 0.05)', borderRadius: '12px', border: '1px solid rgba(29, 185, 84, 0.1)'}}>
+                <div className="transport-selector-box" style={{
+                    marginBottom: '25px', 
+                    padding: '15px', 
+                    background: 'rgba(29, 185, 84, 0.05)', 
+                    borderRadius: '12px', 
+                    border: '1px solid rgba(29, 185, 84, 0.1)',
+                    position: 'relative',
+                    zIndex: 40,
+                    pointerEvents: 'auto'
+                }}>
                     <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px'}}>
                         <label style={{fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--primary-green)', margin: 0, letterSpacing: '1px'}}>Vehicle Type</label>
                         <div style={{fontSize: '0.7rem', fontWeight: 700, color: '#666', background: 'rgba(0,0,0,0.05)', padding: '2px 8px', borderRadius: '4px'}}>
@@ -90,7 +99,10 @@ const TourCard = ({ pkg, isExactMatch, isRecommendation }) => {
                             fontSize: '0.9rem',
                             fontWeight: 700,
                             cursor: 'pointer',
-                            outline: 'none'
+                            outline: 'none',
+                            position: 'relative',
+                            zIndex: 50,
+                            pointerEvents: 'auto'
                         }}
                     >
                         <option value="taxi">Private Car</option>
