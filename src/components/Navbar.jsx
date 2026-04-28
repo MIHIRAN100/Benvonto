@@ -40,9 +40,9 @@ const Navbar = () => {
             <nav className={`navbar-container ${isScrolled ? 'scrolled' : ''}`}>
                 <Link to="/" className="logo-area">
                     <div className="logo-box">
-                        <i className="fa-solid fa-wind"></i>
+                        <i className="fa-solid fa-hand-holding-heart"></i>
                     </div>
-                    <span className="logo-text">Benvonto<span className="logo-dot">.</span></span>
+                    <span className="logo-text">Giveback journny<span className="logo-dot">.</span></span>
                 </Link>
 
                 <div className="nav-center-wrapper" style={{flex: 2}}>

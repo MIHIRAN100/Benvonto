@@ -10,7 +10,7 @@ const PrivacyPolicy = () => {
             <div className="policy-hero">
                 <div className="reveal active">
                     <h1>Privacy Policy</h1>
-                    <p>How we protect your journey and your data at Benvonto.</p>
+                    <p>How we protect your journey and your data at Giveback journny.</p>
                 </div>
             </div>
 
@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
                 <div className="policy-container">
                     <div className="policy-block">
                         <h2>1. Introduction</h2>
-                        <p>Welcome to Benvonto. We are committed to protecting your personal data and your privacy. This Privacy Policy outlines how we collect, use, and safeguard your information when you visit our website or use our services.</p>
+                        <p>Welcome to Giveback journny. We are committed to protecting your personal data and your privacy. This Privacy Policy outlines how we collect, use, and safeguard your information when you visit our website or use our services.</p>
                     </div>
 
                     <div className="policy-block">

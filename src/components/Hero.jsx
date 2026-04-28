@@ -1,11 +1,17 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { tourPackages } from '../data/tours';
+import img1 from '../assets/kevin-olson-ScBHbYokiQE-unsplash.jpg';
+import img2 from '../assets/praveen-maleesha-gCjCxFUugoQ-unsplash.jpg';
+import img3 from '../assets/matt-dany-FOYmbDX-sTs-unsplash.jpg';
+
+const mobileImages = [img1, img2, img3];
 
 const Hero = ({ onSearch }) => {
     const [searchTerm, setSearchTerm] = useState('');
     const [suggestions, setSuggestions] = useState([]);
     const [showSuggestions, setShowSuggestions] = useState(false);
+    const [currentSlide, setCurrentSlide] = useState(0);
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -62,6 +68,14 @@ const Hero = ({ onSearch }) => {
         return () => document.removeEventListener('click', handleClickOutside);
     }, []);
 
+    // Mobile slideshow logic
+    React.useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentSlide((prev) => (prev + 1) % mobileImages.length);
+        }, 5000);
+        return () => clearInterval(timer);
+    }, []);
+
     const handleSearchSubmit = () => {
         executeSearch(searchTerm);
         setShowSuggestions(false);
@@ -79,6 +93,16 @@ const Hero = ({ onSearch }) => {
                     allow="autoplay; encrypted-media"
                     allowFullScreen
                 />
+            </div>
+
+            <div className="mobile-hero-slideshow">
+                {mobileImages.map((img, index) => (
+                    <div 
+                        key={index}
+                        className={`hero-slide ${index === currentSlide ? 'active' : ''}`}
+                        style={{ backgroundImage: `url(${img})` }}
+                    />
+                ))}
             </div>
             
             <div className="hero-overlay"></div>
